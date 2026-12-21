@@ -1,3 +1,5 @@
+package model;
+
 public class Booking {
     private MovieScreening movieScreening;
     private int numberOfTickets;
