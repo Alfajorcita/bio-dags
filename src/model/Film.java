@@ -1,3 +1,5 @@
+package model;
+
 public class Film {
     private String title;
     private int durationTime;
