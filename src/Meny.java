@@ -18,6 +18,8 @@ public class Meny {
         int answer = scanner.nextInt();
         scanner.nextLine();
 
+        //test
+
         switch (answer) {
             case 1 -> pickMovie();
             case 2 -> pickCinema();
