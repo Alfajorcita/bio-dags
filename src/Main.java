@@ -1,9 +1,11 @@
-import view.Meny;
+import controller.CinemaController;
+import view.CinemaView;
 
 public class Main {
     static void main(String[] args) {
+        CinemaController controller = new CinemaController();
 
-        Meny.meny();
+        controller.start();
 
     }
 }
