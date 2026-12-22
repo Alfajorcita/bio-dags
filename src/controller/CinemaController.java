@@ -14,11 +14,11 @@ public class CinemaController {
     private CinemaView view = new CinemaView();
 
     public CinemaController() {
-        Film film1 = new Film("Harry Potter", 220, 15, "English", "Pelle", Genre.FANTASY, 1);
-        Film film2 = new Film("Titanic", 260, 7, "English", "Pelle", Genre.ROMANCE, 2);
+        Film film1 = new Film("Harry Potter", 220, 15, "English", "Chris Columbus", Genre.FANTASY, 1);
+        Film film2 = new Film("Titanic", 260, 7, "English", "James Cameron", Genre.ROMANCE, 2);
 
-        Cinema cinema1 = new Cinema("Bio rio", "Bioriovägen 1, 123123 Stockholm", 8, 22, 1);
-        Cinema cinema2 = new Cinema("Bio Zeta", "Zetavägen 1, 123123 Stockholm", 9, 23, 2);
+        Cinema cinema1 = new Cinema("Bio Rio", "Hornstulls strand 3, 117 39 Stockholm", 8, 22, 1);
+        Cinema cinema2 = new Cinema("Zita Folkets Bio", "Birger Jarlsgatan 37, 111 45 Stockholm", 9, 23, 2);
 
         filmList.add(film1);
         filmList.add(film2);
@@ -36,7 +36,7 @@ public class CinemaController {
     public void start() {
         boolean isRunning = true;
         while (isRunning) {
-            view.meny();
+            view.menu();
 
             int answer = view.getChoice();
 
