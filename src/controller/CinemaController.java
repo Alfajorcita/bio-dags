@@ -84,14 +84,14 @@ public class CinemaController {
             return;
         }
 
-        view.showMessage("Visningen har: " + pickedScreening.getSeatsAvailable() + " lediga platser");
+        view.showMessage("Visningen har: " + pickedScreening.getAvailableSeats() + " lediga platser");
 
         view.showMessage("Hur många vill du boka?");
         int seats = view.getChoice();
 
-        if (pickedScreening.getSeatsAvailable() >= seats && seats > 0) {
-            int availableSeats = pickedScreening.getSeatsAvailable();
-            pickedScreening.setSeatsAvailable(availableSeats - seats);
+        if (pickedScreening.getAvailableSeats() >= seats && seats > 0) {
+            int availableSeats = pickedScreening.getAvailableSeats();
+            pickedScreening.setAvailableSets(availableSeats - seats);
         } else {
             view.showMessage("Finns inte tillräckligt med platser tyvärr!");
             return;
