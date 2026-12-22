@@ -42,4 +42,9 @@ public class Film {
     public Genre getGenre() {
         return genre;
     }
+
+    @Override
+    public String toString() {
+        return "Film: " + title + " \nÅldersgräns: " + ageLimit;
+    }
 }

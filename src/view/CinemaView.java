@@ -1,5 +1,6 @@
 package view;
 
+import java.util.InputMismatchException;
 import java.util.Scanner;
 
 public class CinemaView {
@@ -13,7 +14,6 @@ public class CinemaView {
             System.out.println("3. Visa alla filmvisningar");
             System.out.println("4. Boka filmvisning");
             System.out.println("5. Avsluta");
-
     }
 
     public int getChoice(){
@@ -21,6 +21,7 @@ public class CinemaView {
         scanner.nextLine();
         return answer;
     }
+
 
     public void showMessage(String message){
         System.out.println(message);

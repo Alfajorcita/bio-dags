@@ -4,6 +4,7 @@ import model.*;
 import view.CinemaView;
 
 import java.util.ArrayList;
+import java.util.InputMismatchException;
 
 public class CinemaController {
 
@@ -18,14 +19,14 @@ public class CinemaController {
         while(isRunning){
             view.meny();
 
-            int answer = view.getChoice();
-
-            switch(answer){
+                int answer = view.getChoice();
+            switch(answer) {
                 case 1 -> showAllFilms();
                 case 2 -> showAllCinemas();
                 case 3 -> showAllScreenings();
                 case 4 -> bookScreening();
                 case 5 -> isRunning = false;
+                default -> view.showMessage("Välj en siffra mellan 1-5");
             }
         }
     }
@@ -43,10 +44,10 @@ public class CinemaController {
         cinemaList.add(cinema1);
         cinemaList.add(cinema2);
 
-        screeningList.add(new Screening(film1, cinema1, "12:00", "2 December", 1));
-        screeningList.add(new Screening(film2, cinema1, "18:00", "16 December", 2));
-        screeningList.add(new Screening(film1, cinema2, "22:00", "10 December", 3));
-        screeningList.add(new Screening(film2, cinema2, "10:00", "10 December", 4));
+        screeningList.add(new Screening(film1, cinema1, "12:00", "2 December", 1, 50));
+        screeningList.add(new Screening(film2, cinema1, "18:00", "16 December", 2, 40));
+        screeningList.add(new Screening(film1, cinema2, "22:00", "10 December", 3, 60));
+        screeningList.add(new Screening(film2, cinema2, "10:00", "10 December", 4, 30));
 
     }
 
@@ -63,8 +64,10 @@ public class CinemaController {
     }
 
     public void showAllScreenings(){
-        for(Screening screening: screeningList){
-            System.out.println(screening.getId() + ". " + "Film: " + screening.getFilm().getTitle() + "\nBiograf: " + screening.getCinema().getName() + "\nTid: " + screening.getStartTime() + "\nDatum: " + screening.getScreeningDate() + "\n\n");
+        for(Screening screening: screeningList) {
+            if (screening.hasAvailableSeats()) {
+                System.out.println(screening.getId() + ". " + "Film: " + screening.getFilm().getTitle() + "\nBiograf: " + screening.getCinema().getName() + "\nTid: " + screening.getStartTime() + "\nDatum: " + screening.getScreeningDate() + "\n\n");
+            }
         }
     }
 
@@ -74,19 +77,27 @@ public class CinemaController {
         view.showMessage("Välj filmvisningens nummer");
         int id = view.getChoice();
 
+        view.showMessage("Hur många biljetter vill du boka? ");
+        int seats = view.getChoice();
+
         for(Screening screening : screeningList){
             if(screening.getId() == id){
-                bookingList.add(new Booking(screening));
+                if(screening.getSeatsAvailable() >= seats) {
+                    int availableSeats = screening.getSeatsAvailable();
+                    screening.setSeatsAvailable(availableSeats - seats);
 
-                view.showMessage("Bokningen är genomförd");
-                return;
+                    Booking newBooking  = new Booking(screening);
+                    bookingList.add(newBooking);
+
+                    view.showMessage("Bokningen är genomförd");
+                    view.showMessage(newBooking.toString());
+
+                    System.out.println(screening.getSeatsAvailable());
+
+                    return;
+                }
             }
         }
-
         view.showMessage("Fanns ingen filmvisining för valet!");
-
-
     }
-
-
 }
