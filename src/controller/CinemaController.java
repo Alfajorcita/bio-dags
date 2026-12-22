@@ -20,6 +20,7 @@ public class CinemaController {
             view.meny();
 
                 int answer = view.getChoice();
+
             switch(answer) {
                 case 1 -> showAllFilms();
                 case 2 -> showAllCinemas();

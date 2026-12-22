@@ -16,9 +16,14 @@ public class CinemaView {
             System.out.println("5. Avsluta");
     }
 
-    public int getChoice(){
+    public int getChoice() {
+        while (!scanner.hasNextInt()) {
+            System.out.println("Ange ett giltigt heltal!");
+            scanner.nextLine();
+        }
         int answer = scanner.nextInt();
         scanner.nextLine();
+
         return answer;
     }
 
