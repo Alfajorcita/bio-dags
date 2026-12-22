@@ -4,7 +4,6 @@ import model.*;
 import view.CinemaView;
 
 import java.util.ArrayList;
-import java.util.InputMismatchException;
 
 public class CinemaController {
 
@@ -14,27 +13,9 @@ public class CinemaController {
     private ArrayList<Booking> bookingList = new ArrayList<>();
     private CinemaView view = new CinemaView();
 
-    public void start() {
-        boolean isRunning = true;
-        while(isRunning){
-            view.meny();
-
-                int answer = view.getChoice();
-
-            switch(answer) {
-                case 1 -> showAllFilms();
-                case 2 -> showAllCinemas();
-                case 3 -> showAllScreenings();
-                case 4 -> bookScreening();
-                case 5 -> isRunning = false;
-                default -> view.showMessage("Välj en siffra mellan 1-5");
-            }
-        }
-    }
-
-    public CinemaController(){
-        Film film1 = new Film("Harry Potter", 220, 15, "English", "Pelle", Genre.FANTASY, 1 );
-        Film film2 = new Film("Titanic", 260, 7, "English", "Pelle", Genre.ROMANCE , 2);
+    public CinemaController() {
+        Film film1 = new Film("Harry Potter", 220, 15, "English", "Pelle", Genre.FANTASY, 1);
+        Film film2 = new Film("Titanic", 260, 7, "English", "Pelle", Genre.ROMANCE, 2);
 
         Cinema cinema1 = new Cinema("Bio rio", "Bioriovägen 1, 123123 Stockholm", 8, 22, 1);
         Cinema cinema2 = new Cinema("Bio Zeta", "Zetavägen 1, 123123 Stockholm", 9, 23, 2);
@@ -52,27 +33,45 @@ public class CinemaController {
 
     }
 
-    public void showAllFilms(){
-        for(Film film: filmList){
+    public void start() {
+        boolean isRunning = true;
+        while (isRunning) {
+            view.meny();
+
+            int answer = view.getChoice();
+
+            switch (answer) {
+                case 1 -> showAllFilms();
+                case 2 -> showAllCinemas();
+                case 3 -> showAllScreenings();
+                case 4 -> bookScreening();
+                case 5 -> isRunning = false;
+                default -> view.showMessage("Välj en siffra mellan 1-5");
+            }
+        }
+    }
+
+    public void showAllFilms() {
+        for (Film film : filmList) {
             System.out.println(film.getTitle());
         }
     }
 
-    public void showAllCinemas(){
-        for(Cinema cinema: cinemaList){
+    public void showAllCinemas() {
+        for (Cinema cinema : cinemaList) {
             System.out.println(cinema.getName());
         }
     }
 
-    public void showAllScreenings(){
-        for(Screening screening: screeningList) {
+    public void showAllScreenings() {
+        for (Screening screening : screeningList) {
             if (screening.hasAvailableSeats()) {
                 System.out.println(screening.getId() + ". " + "Film: " + screening.getFilm().getTitle() + "\nBiograf: " + screening.getCinema().getName() + "\nTid: " + screening.getStartTime() + "\nDatum: " + screening.getScreeningDate() + "\n\n");
             }
         }
     }
 
-    public void bookScreening(){
+    public void bookScreening() {
         showAllScreenings();
 
         view.showMessage("Välj filmvisningens nummer");
@@ -80,7 +79,7 @@ public class CinemaController {
 
         Screening pickedScreening = findScreeningById(id);
 
-        if(pickedScreening == null){
+        if (pickedScreening == null) {
             view.showMessage("Tyvärr finns det ingen filmvisning för ditt val!");
             return;
         }
@@ -90,7 +89,7 @@ public class CinemaController {
         view.showMessage("Hur många vill du boka?");
         int seats = view.getChoice();
 
-        if(pickedScreening.getSeatsAvailable() >= seats && seats > 0){
+        if (pickedScreening.getSeatsAvailable() >= seats && seats > 0) {
             int availableSeats = pickedScreening.getSeatsAvailable();
             pickedScreening.setSeatsAvailable(availableSeats - seats);
         } else {
@@ -104,9 +103,9 @@ public class CinemaController {
 
     }
 
-    public Screening findScreeningById(int id){
-        for (Screening screening : screeningList){
-            if(screening.getId() == id){
+    public Screening findScreeningById(int id) {
+        for (Screening screening : screeningList) {
+            if (screening.getId() == id) {
                 return screening;
             }
         }

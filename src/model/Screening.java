@@ -37,12 +37,12 @@ public class Screening implements Bookable {
         return id;
     }
 
-    public void setSeatsAvailable(int seatsAvailable) {
-        this.seatsAvailable = seatsAvailable;
-    }
-
     public int getSeatsAvailable() {
         return seatsAvailable;
+    }
+
+    public void setSeatsAvailable(int seatsAvailable) {
+        this.seatsAvailable = seatsAvailable;
     }
 
     @Override
@@ -51,6 +51,6 @@ public class Screening implements Bookable {
             return true;
         } else
             return false;
-        }
     }
+}
 
