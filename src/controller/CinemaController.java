@@ -72,39 +72,44 @@ public class CinemaController {
         }
     }
 
-    public void bookSeats(int seats, Screening screening){
-        if(screening.getSeatsAvailable() >= seats && seats > 0) {
-            int availableSeats = screening.getSeatsAvailable();
-            screening.setSeatsAvailable(availableSeats - seats);
-        } else {
-                view.showMessage("Finns inte tillräckligt med platser");
-            }
-    }
-
     public void bookScreening(){
         showAllScreenings();
 
         view.showMessage("Välj filmvisningens nummer");
         int id = view.getChoice();
 
-        for(Screening screening : screeningList){
+        Screening pickedScreening = findScreeningById(id);
+
+        if(pickedScreening == null){
+            view.showMessage("Tyvärr finns det ingen filmvisning för ditt val!");
+            return;
+        }
+
+        view.showMessage("Visningen har: " + pickedScreening.getSeatsAvailable() + " lediga platser");
+
+        view.showMessage("Hur många vill du boka?");
+        int seats = view.getChoice();
+
+        if(pickedScreening.getSeatsAvailable() >= seats && seats > 0){
+            int availableSeats = pickedScreening.getSeatsAvailable();
+            pickedScreening.setSeatsAvailable(availableSeats - seats);
+        } else {
+            view.showMessage("Finns inte tillräckligt med platser tyvärr!");
+            return;
+        }
+
+        Booking booking = new Booking(pickedScreening);
+        view.showMessage("Bokningen är genomförd");
+        view.showMessage(booking.toString());
+
+    }
+
+    public Screening findScreeningById(int id){
+        for (Screening screening : screeningList){
             if(screening.getId() == id){
-                view.showMessage("Hur många biljetter vill du boka? ");
-                int seats = view.getChoice();
-                bookSeats(seats, screening);
-                    Booking newBooking  = new Booking(screening);
-                    bookingList.add(newBooking);
-
-                    view.showMessage("Bokningen är genomförd");
-                    view.showMessage(newBooking.toString());
-
-                    System.out.println(screening.getSeatsAvailable());
-
-                    return;
-            } else {
-                view.showMessage("Fanns ingen filmvisining för valet!");
+                return screening;
             }
         }
-        view.showMessage("Bokningen gick inte att genomföra");
+        return null;
     }
 }
