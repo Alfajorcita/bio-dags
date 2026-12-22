@@ -72,21 +72,26 @@ public class CinemaController {
         }
     }
 
+    public void bookSeats(int seats, Screening screening){
+        if(screening.getSeatsAvailable() >= seats && seats > 0) {
+            int availableSeats = screening.getSeatsAvailable();
+            screening.setSeatsAvailable(availableSeats - seats);
+        } else {
+                view.showMessage("Finns inte tillräckligt med platser");
+            }
+    }
+
     public void bookScreening(){
         showAllScreenings();
 
         view.showMessage("Välj filmvisningens nummer");
         int id = view.getChoice();
 
-        view.showMessage("Hur många biljetter vill du boka? ");
-        int seats = view.getChoice();
-
         for(Screening screening : screeningList){
             if(screening.getId() == id){
-                if(screening.getSeatsAvailable() >= seats) {
-                    int availableSeats = screening.getSeatsAvailable();
-                    screening.setSeatsAvailable(availableSeats - seats);
-
+                view.showMessage("Hur många biljetter vill du boka? ");
+                int seats = view.getChoice();
+                bookSeats(seats, screening);
                     Booking newBooking  = new Booking(screening);
                     bookingList.add(newBooking);
 
@@ -96,9 +101,10 @@ public class CinemaController {
                     System.out.println(screening.getSeatsAvailable());
 
                     return;
-                }
+            } else {
+                view.showMessage("Fanns ingen filmvisining för valet!");
             }
         }
-        view.showMessage("Fanns ingen filmvisining för valet!");
+        view.showMessage("Bokningen gick inte att genomföra");
     }
 }
