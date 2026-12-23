@@ -10,15 +10,14 @@ public class CinemaController {
     private ArrayList<Cinema> cinemaList = new ArrayList<>();
     private ArrayList<Film> filmList = new ArrayList<>();
     private ArrayList<Screening> screeningList = new ArrayList<>();
-    private ArrayList<Booking> bookingList = new ArrayList<>();
     private CinemaView view = new CinemaView();
 
     public CinemaController() {
-        Film film1 = new Film("Harry Potter", 220, 15, "English", "Chris Columbus", Genre.FANTASY, 1);
-        Film film2 = new Film("Titanic", 260, 7, "English", "James Cameron", Genre.ROMANCE, 2);
+        Film film1 = new Film("Harry Potter", 220, 15, "English", "Chris Columbus", Genre.FANTASY);
+        Film film2 = new Film("Titanic", 260, 7, "English", "James Cameron", Genre.ROMANCE);
 
-        Cinema cinema1 = new Cinema("Bio Rio", "Hornstulls strand 3, 117 39 Stockholm", 8, 22, 1);
-        Cinema cinema2 = new Cinema("Zita Folkets Bio", "Birger Jarlsgatan 37, 111 45 Stockholm", 9, 23, 2);
+        Cinema cinema1 = new Cinema("Bio Rio", "Hornstulls strand 3, 117 39 Stockholm", 8, 22);
+        Cinema cinema2 = new Cinema("Zita Folkets Bio", "Birger Jarlsgatan 37, 111 45 Stockholm", 9, 23);
 
         filmList.add(film1);
         filmList.add(film2);

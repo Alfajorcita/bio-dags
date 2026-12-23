@@ -7,16 +7,14 @@ public class Film {
     private String language;
     private String director;
     private Genre genre;
-    private int id;
 
-    public Film(String title, int durationTime, int ageLimit, String language, String director, Genre genre, int id) {
+    public Film(String title, int durationTime, int ageLimit, String language, String director, Genre genre) {
         this.title = title;
         this.durationTime = durationTime;
         this.ageLimit = ageLimit;
         this.language = language;
         this.director = director;
         this.genre = genre;
-        this.id = id;
     }
 
     public String getTitle() {
