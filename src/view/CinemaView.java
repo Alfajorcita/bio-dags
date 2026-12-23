@@ -6,7 +6,7 @@ public class CinemaView {
 
     private static final Scanner scanner = new Scanner(System.in);
 
-    public static void menu() {
+    public static void showMenu() {
         System.out.print("""
                 ✦ ✧ Välkommen till BioDags ✧ ✦
                 1. Visa filmer

@@ -10,10 +10,6 @@ public class Booking {
         this.id = count++;
     }
 
-    public int getId() {
-        return id;
-    }
-
     @Override
     public String toString() {
         return "Bokningsnummer: " + id +

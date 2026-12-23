@@ -36,7 +36,7 @@ public class CinemaController {
     public void start() {
         boolean isRunning = true;
         while (isRunning) {
-            view.menu();
+            view.showMenu();
 
             int answer = view.getChoice();
 
