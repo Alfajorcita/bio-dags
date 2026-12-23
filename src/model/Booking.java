@@ -1,9 +1,9 @@
 package model;
 
 public class Booking {
+    private static int count = 1;
     private Screening movieScreening;
     private int id;
-    private static int count = 1;
 
     public Booking(Screening movieScreening) {
         this.movieScreening = movieScreening;

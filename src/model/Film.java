@@ -23,26 +23,6 @@ public class Film {
         return title;
     }
 
-    public int getDurationTime() {
-        return durationTime;
-    }
-
-    public int getAgeLimit() {
-        return ageLimit;
-    }
-
-    public String getLanguage() {
-        return language;
-    }
-
-    public String getDirector() {
-        return director;
-    }
-
-    public Genre getGenre() {
-        return genre;
-    }
-
     @Override
     public String toString() {
         return "Film: " + title + " \nÅldersgräns: " + ageLimit;

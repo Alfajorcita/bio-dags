@@ -1,19 +1,20 @@
 package view;
 
-import java.util.InputMismatchException;
 import java.util.Scanner;
 
 public class CinemaView {
 
     private static final Scanner scanner = new Scanner(System.in);
 
-    public static void meny() {
-            System.out.println("✦ ✧ Välkommen till BioDags ✧ ✦");
-            System.out.println("1. Visa filmer");
-            System.out.println("2. Visa biografer");
-            System.out.println("3. Visa alla filmvisningar");
-            System.out.println("4. Boka filmvisning");
-            System.out.println("5. Avsluta");
+    public static void menu() {
+        System.out.print("""
+                ✦ ✧ Välkommen till BioDags ✧ ✦
+                1. Visa filmer
+                2. Visa biografer
+                3. Visa alla filmvisningar
+                4. Boka filmvisning
+                5. Avsluta
+                """);
     }
 
     public int getChoice() {
@@ -28,7 +29,7 @@ public class CinemaView {
     }
 
 
-    public void showMessage(String message){
+    public void showMessage(String message) {
         System.out.println(message);
     }
 

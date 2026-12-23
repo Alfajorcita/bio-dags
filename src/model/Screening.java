@@ -6,15 +6,15 @@ public class Screening implements Bookable {
     private String startTime;
     private String screeningDate;
     private int id;
-    private int seatsAvailable;
+    private int availableSeats;
 
-    public Screening(Film film, Cinema cinema, String startTime, String screeningDate, int id, int seatsAvailable) {
+    public Screening(Film film, Cinema cinema, String startTime, String screeningDate, int id, int availableSeats) {
         this.film = film;
         this.cinema = cinema;
         this.startTime = startTime;
         this.screeningDate = screeningDate;
         this.id = id;
-        this.seatsAvailable = seatsAvailable;
+        this.availableSeats = availableSeats;
     }
 
     public Film getFilm() {
@@ -37,20 +37,20 @@ public class Screening implements Bookable {
         return id;
     }
 
-    public void setSeatsAvailable(int seatsAvailable) {
-        this.seatsAvailable = seatsAvailable;
+    public int getAvailableSeats() {
+        return availableSeats;
     }
 
-    public int getSeatsAvailable() {
-        return seatsAvailable;
+    public void setAvailableSets(int availableSeats) {
+        this.availableSeats = availableSeats;
     }
 
     @Override
     public boolean hasAvailableSeats() {
-        if (seatsAvailable > 0) {
+        if (availableSeats > 0) {
             return true;
         } else
             return false;
-        }
     }
+}
 
